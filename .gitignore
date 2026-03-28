@@ -34,3 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tesseract.js caches
+eng.traineddata
+
+# temporary build logs
+build-output.txt

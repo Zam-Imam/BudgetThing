@@ -1,100 +1,99 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ArrowRight, PiggyBank, BarChart3, Shield, Sparkles } from "lucide-react";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="min-h-screen bg-background">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl opacity-40" />
+        <div className="absolute top-1/2 -left-40 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl opacity-40" />
+        <div className="absolute -bottom-20 right-1/3 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl opacity-40" />
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Nav */}
+      <nav className="relative z-10 flex items-center justify-between max-w-6xl mx-auto px-6 py-5">
+        <div className="flex items-center gap-2">
+          <div className="w-9 h-9 bg-emerald-600 rounded-xl flex items-center justify-center">
+            <PiggyBank className="w-5 h-5 text-white" />
+          </div>
+          <span className="text-xl font-bold text-foreground">BudgetThing</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <div className="flex items-center gap-3">
+          <Link href="/login">
+            <Button variant="ghost" className="text-muted-foreground hover:text-foreground">Log in</Button>
+          </Link>
+          <Link href="/signup">
+            <Button className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-6">
+              Get Started
+            </Button>
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pt-20 pb-32 text-center">
+        <div className="inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-600 px-4 py-1.5 rounded-full text-sm font-medium mb-8 backdrop-blur-sm">
+          <Sparkles className="w-4 h-4" />
+          Built for beginners. Zero jargon.
+        </div>
+        <h1 className="text-5xl md:text-7xl font-extrabold text-foreground leading-tight mb-6 tracking-tight">
+          Money made{" "}
+          <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">
+            simple
+          </span>
+        </h1>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+          Track what you earn, what you spend, and what&apos;s left — all in plain English.
+          No spreadsheets, no finance degree required.
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link href="/signup">
+            <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 h-12 text-base shadow-lg shadow-emerald-200">
+              Start budgeting free <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
+        </div>
+
+        {/* Feature cards */}
+        <div className="grid md:grid-cols-3 gap-6 mt-24 text-left">
+          {[
+            {
+              icon: PiggyBank,
+              title: "Know what's left",
+              desc: "See your Money In, Money Out, and Left to Spend in seconds.",
+              color: "bg-emerald-500/10 text-emerald-600",
+            },
+            {
+              icon: BarChart3,
+              title: "Visual breakdowns",
+              desc: "Colorful charts show exactly where your money goes each month.",
+              color: "bg-cyan-500/10 text-cyan-600",
+            },
+            {
+              icon: Shield,
+              title: "Friendly alerts",
+              desc: "Get a heads-up before you overspend — no scary warnings.",
+              color: "bg-amber-500/10 text-amber-600",
+            },
+          ].map((f) => (
+            <div
+              key={f.title}
+              className="bg-card/70 backdrop-blur-sm rounded-2xl p-6 border border-border/50 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className={`w-12 h-12 ${f.color} rounded-xl flex items-center justify-center mb-4`}>
+                <f.icon className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{f.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 text-center text-sm text-muted-foreground py-8 border-t border-border/50">
+        Built with ❤️ for the MLSA Hackathon 2026
       </footer>
     </div>
   );
